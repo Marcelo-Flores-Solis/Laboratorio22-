@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Suma con POST</title>
+</head>
+<body>
+    <h1>Calculadora de Suma (POST)</h1>
+    <input type="number" id="numA" placeholder="Número A" value="5">
+    <input type="number" id="numB" placeholder="Número B" value="3">
+    <button onclick="enviarSuma()">Calcular Suma</button>
+
+    <h3 id="resultado"></h3>
+
+    <script>
+        async function enviarSuma() {
+            const a = parseInt(document.getElementById('numA').value);
+            const b = parseInt(document.getElementById('numB').value);
+            
+            const response = await fetch('/', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ "a": a, "b": b })
+            });
+
+            const data = await response.json();
+            document.getElementById('resultado').innerText = "Resultado: " + data.resultado;
+        }
+    </script>
+</body>
+</html>
